@@ -4,15 +4,15 @@
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![ONNX](https://img.shields.io/badge/ONNX-Supported-orange.svg)](https://onnx.ai/)
 
-A deep learning-based tool for decomposing SWOT (Surface Water and Ocean Topography) Sea Surface Height (SSH) data into wave and non-wave components using neural networks.
+A deep learning model for decomposing SWOT (Surface Water and Ocean Topography) Sea Surface Height (SSH) data into wave and non-wave components.
 
 ## 🌊 Overview
 
 This project provides a complete pipeline for separating SWOT SSH observations into:
-- **Wave Component**: High-frequency signals associated with ocean waves and small-scale turbulence
-- **Non-wave Component**: Low-frequency signals including mesoscale eddies, currents, and large-scale circulation
+- **Wave Component**: Internal Gravity Waves(IGWs)
+- **Non-wave Component**: Balanced motions including mesoscale eddies, submesoscale currents, and large-scale circulation
 
-The decomposition uses deep learning models with an overlap-add sliding window approach for processing large-scale oceanographic datasets.
+The decomposition uses deep learning models with an overlap-add sliding window approach for processing SWOT datasets.
 
 ## 🚀 Features
 
@@ -29,22 +29,17 @@ The decomposition uses deep learning models with an overlap-add sliding window a
 SWOT-SSH-Decomposition/
 ├── README.md                   # This file
 ├── requirements.txt            # Python dependencies
-├── environment.yml            # Conda environment (optional)
 ├── LICENSE                    # License file
 ├── data/                      # Data directory
 │   ├── SWOT_L3_*.nc          # Input SWOT data files
 │   └── *.nc                  # Output decomposition results
 ├── model/                     # Trained models
 │   ├── model.onnx            # ONNX model file
-│   └── model_info.txt        # Model metadata
+│   └── model_readme.md        # Model readme file
 ├── notebooks/                 # Jupyter notebooks
 │   └── Test_decomposition.ipynb  # Main analysis notebook
 ├── figures/                   # Generated plots
-│   └── decomposition_results.png
-├── results/                   # Analysis outputs
-│   └── decomposition_stats.txt
-└── src/                       # Source code (optional)
-    └── utils.py              # Utility functions
+    └── decomposition_results.png
 ```
 
 ## 🛠️ Installation
