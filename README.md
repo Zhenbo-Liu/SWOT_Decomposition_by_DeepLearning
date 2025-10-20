@@ -215,26 +215,6 @@ pip install -r requirements-dev.txt
 pytest tests/
 ```
 
-## 📄 Citation
-
-If you use this code in your research, please cite:
-
-```bibtex
-@article{your_paper_2024,
-    title={Deep Learning-Based Wave/Non-wave Decomposition of SWOT SSH Data},
-    author={Your Name and Collaborators},
-    journal={Journal Name},
-    year={2024},
-    doi={10.xxxx/xxxxx}
-}
-```
-
-## 📞 Support
-
-- **Issues**: Report bugs and request features via [GitHub Issues](https://github.com/yourusername/SWOT-SSH-Decomposition/issues)
-- **Discussions**: Ask questions in [GitHub Discussions](https://github.com/yourusername/SWOT-SSH-Decomposition/discussions)
-- **Email**: contact@yourdomain.com
-
 ## 📝 License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
