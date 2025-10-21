@@ -14,15 +14,6 @@ This project provides a complete pipeline for separating SWOT SSH observations i
 
 The decomposition uses deep learning models with an overlap-add sliding window approach for processing SWOT datasets.
 
-## 🚀 Features
-
-- **Flexible Model Support**: Compatible with both PyTorch and ONNX models
-- **Efficient Processing**: Overlap-add technique with GPU acceleration
-- **Geographic Subsetting**: Process specific regions of interest
-- **Comprehensive Visualization**: Built-in plotting with Cartopy and cmocean
-- **Robust Path Management**: Centralized configuration for easy deployment
-- **Statistical Analysis**: Automated quality assessment and validation
-
 ## 📁 Project Structure
 
 ```
@@ -82,13 +73,11 @@ The tool expects SWOT Level 3 SSH data in NetCDF format with the following varia
 - `ssha_filtered`: Filtered sea surface height anomaly
 - `mdt`: Mean dynamic topography
 - `internal_tide`: Internal tide component
-- `latitude`, `longitude`: Geographic coordinates
 
 ### Example Data
 
-Download SWOT L3 data from:
-- [PODAAC NASA](https://podaac.jpl.nasa.gov/)
-- [AVISO+ Data Portal](https://www.aviso.altimetry.fr/)
+Download SWOT L3 V2 data from:
+- [AVISO]([https://www.aviso.altimetry.fr/](https://doi.org/10.24400/527896/A01-2023.018 (AVISO/DUACS. 2024)))
 
 ## 🎯 Quick Start
 
@@ -104,14 +93,18 @@ BASE_DIR = "/path/to/SWOT-SSH-Decomposition"
 ### 2. Prepare Data and Model
 
 ```bash
-# Place your SWOT data in the data/ directory
+# Place test SWOT data in the data/ directory
 cp your_swot_file.nc data/
 
-# Place your trained model in the model/ directory
+# Place pre-trained model in the model/ directory
 cp your_model.onnx model/model.onnx
 ```
 
 ### 3. Run Analysis
+
+```jupyter
+# Execute the all cells
+```
 
 ```python
 # Execute the main processing pipeline
@@ -124,7 +117,6 @@ if __name__ == "__main__":
 The notebook will generate:
 - Decomposed SSH fields (NetCDF format)
 - Visualization plots
-- Statistical summaries
 
 ## ⚙️ Configuration
 
@@ -141,7 +133,7 @@ REGION = 64                    # Window size (must match training)
 STRIDE = 16                    # Overlap stride
 PAD = 25                       # Boundary padding
 
-# Geographic domain
+# South Chian Sea domain
 LAT_MIN, LAT_MAX = 3, 28      # Latitude bounds
 LON_MIN, LON_MAX = 105, 130   # Longitude bounds
 ```
@@ -152,73 +144,9 @@ The decomposition produces high-quality separation of wave and non-wave componen
 
 ![Decomposition Results](figures/decomposition_results.png)
 
-### Performance Metrics
-
-- **Processing Speed**: ~2-5 seconds per SWOT pass (GPU)
-- **Memory Usage**: <8GB for typical SWOT scenes
-- **Reconstruction Error**: <0.001m MAE
-
-## 🔬 Scientific Applications
-
-- **Ocean Wave Analysis**: Study wave propagation and characteristics
-- **Mesoscale Dynamics**: Track eddies and frontal structures
-- **Model Validation**: Compare with numerical ocean models
-- **Climate Studies**: Analyze long-term SSH variability
-- **Data Assimilation**: Improve ocean state estimates
-
-## 📖 Documentation
-
-### Notebook Sections
-
-1. **Data Loading**: SWOT data ingestion and preprocessing
-2. **Model Setup**: Configure PyTorch or ONNX inference
-3. **Processing**: Run overlap-add decomposition
-4. **Visualization**: Generate publication-ready plots
-5. **Analysis**: Compute statistics and validation metrics
-
 ### Key Functions
 
 - `load_swot_subset()`: Geographic data subsetting
 - `build_input_adt()`: Construct absolute dynamic topography
 - `overlap_add_predict_2heads()`: Main decomposition algorithm
 - `make_onnx_infer_fn()`: ONNX model inference wrapper
-
-## 🤝 Contributing
-
-We welcome contributions! Please see our [Contributing Guidelines](CONTRIBUTING.md) for details.
-
-### Development Setup
-
-```bash
-# Fork and clone the repository
-git clone https://github.com/yourusername/SWOT-SSH-Decomposition.git
-
-# Create a development branch
-git checkout -b feature/your-feature-name
-
-# Install development dependencies
-pip install -r requirements-dev.txt
-
-# Run tests
-pytest tests/
-```
-
-## 📝 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- **SWOT Mission**: NASA/CNES SWOT team for providing high-quality data
-- **Community**: Contributors and users of oceanographic Python tools
-- **Funding**: [Your funding sources]
-
-## 🔗 Related Projects
-
-- [SWOT-AdAC](https://github.com/example/swot-adac): SWOT data processing toolkit
-- [pyXtrack](https://github.com/example/pyxtrack): Satellite altimetry analysis
-- [Ocean-Data-Toolkit](https://github.com/example/ocean-toolkit): General oceanographic tools
-
----
-
-**Keywords**: SWOT, SSH, ocean waves, mesoscale dynamics, deep learning, satellite altimetry, oceanography
