@@ -20,7 +20,6 @@ The decomposition uses deep learning models with an overlap-add sliding window a
 SWOT-SSH-Decomposition/
 ├── README.md                   # This file
 ├── requirements.txt            # Python dependencies
-├── LICENSE                    # License file
 ├── data/                      # Data directory
 │   ├── SWOT_L3_*.nc          # Input SWOT data files
 │   └── *.nc                  # Output decomposition results
@@ -103,12 +102,6 @@ cp your_model.onnx model/model.onnx
 
 ```jupyter
 # Execute the all cells
-```
-
-```python
-# Execute the main processing pipeline
-if __name__ == "__main__":
-    main()
 ```
 
 ### 4. View Results
