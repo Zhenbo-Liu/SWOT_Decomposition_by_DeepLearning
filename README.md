@@ -53,15 +53,28 @@ pip install -r requirements.txt
 ### Required Packages
 
 ```
-numpy>=1.20.0
-xarray>=0.19.0
-matplotlib>=3.3.0
-cartopy>=0.20.0
-cmocean>=2.0
-onnxruntime-gpu>=1.12.0  # or onnxruntime for CPU
-torch>=1.10.0           # optional, for PyTorch models
-netcdf4>=1.5.7
-jupyter>=1.0.0
+# Core numerical & data handling
+numpy>=1.25
+xarray>=2024.3
+pandas>=2.2
+scipy>=1.11
+netCDF4>=1.7
+h5py>=3.9
+
+# Visualization
+matplotlib>=3.8
+cartopy>=0.23
+cmocean>=4.0
+seaborn>=0.13
+
+# Machine learning / model inference
+torch>=2.3
+onnx>=1.16
+onnxruntime>=1.17
+
+# Utilities
+tqdm>=4.66
+PyYAML>=6.0
 ```
 
 ## 📊 Data Requirements
