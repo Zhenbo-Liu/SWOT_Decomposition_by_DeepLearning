@@ -49,7 +49,7 @@ SWOT-SSH-Decomposition/
 - Python 3.8 or higher
 - CUDA-compatible GPU (optional, for acceleration)
 
-### Method 1: Using pip
+### Method Using pip
 
 ```bash
 # Clone the repository
@@ -58,18 +58,6 @@ cd SWOT-SSH-Decomposition
 
 # Install dependencies
 pip install -r requirements.txt
-```
-
-### Method 2: Using Conda
-
-```bash
-# Clone the repository
-git clone https://github.com/yourusername/SWOT-SSH-Decomposition.git
-cd SWOT-SSH-Decomposition
-
-# Create and activate environment
-conda env create -f environment.yml
-conda activate swot-decomposition
 ```
 
 ### Required Packages
