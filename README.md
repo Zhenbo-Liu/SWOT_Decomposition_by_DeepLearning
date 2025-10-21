@@ -77,8 +77,7 @@ The tool expects SWOT Level 3 SSH data in NetCDF format with the following varia
 ### Example Data
 
 Download SWOT L3 V2 data from:
-- [AVISO]([https://www.aviso.altimetry.fr/](https://doi.org/10.24400/527896/A01-2023.018 (AVISO/DUACS. 2024))
-
+- [AVISO](https://doi.org/10.24400/527896/A01-2023.018/)
 ## 🎯 Quick Start
 
 ### 1. Configure Paths
